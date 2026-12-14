@@ -71,7 +71,7 @@ const translations = {
     garage_demo: "دموی زنده",
     garage_github: "مشاهده در گیت‌هاب",
     contact_title: "تماس",
-    contact_text: "برای همکاری و سفارش پروژه با من در تماس باشید.",
+    contact_text: "برای همکاری و سفارش پروژه با ما در تماس باشید.",
     footer_text: "تمامی حقوق محفوظ است",
     images_label: "تصویر"
   },
@@ -117,7 +117,7 @@ const translations = {
     garage_demo: "Live-Demo",
     garage_github: "Auf GitHub ansehen",
     contact_title: "Kontakt",
-    contact_text: "Kontaktieren Sie mich für Zusammenarbeit und Projektaufträge.",
+    contact_text: "Kontaktieren Sie uns für Zusammenarbeit und Projektaufträge.",
     footer_text: "Alle Rechte vorbehalten",
     images_label: "Bilder"
   },
@@ -169,7 +169,7 @@ const translations = {
   }
 };
 
-let currentLang = "fa";
+let currentLang = "en";
 let currentImages = [];
 let currentIndex = 0;
 
@@ -221,6 +221,7 @@ function openLightbox(project) {
   }
   currentIndex = 0;
   const lb = document.getElementById("lightbox");
+  lb.dir = "ltr";
   document.getElementById("lbImg").src = currentImages[0];
   lb.classList.add("open");
 }
@@ -393,7 +394,7 @@ async function renderMembers() {
 document.addEventListener("DOMContentLoaded", () => {
   const savedTheme = localStorage.getItem("theme") || "light";
   applyTheme(savedTheme);
-  applyLanguage("fa");
+  applyLanguage("en");
   initGarageObserver();
   initBackToTop();
   renderMembers();
