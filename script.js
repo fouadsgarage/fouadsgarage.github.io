@@ -1,10 +1,10 @@
 const projects = [
-  { name: "kababmehrdad", folder: "kababmehrdad", count: 4, link: "https://kababmehrdad.shop" },
-  { name: "space7", folder: "space7", count: 5, link: "https://space.sadjad.ac.ir" },
-  { name: "linecoffeeshop", folder: "linecoffeeshop", count: 5, link: "https://linecoffeeshop.ir" },
-  { name: "millangkhorasan", folder: "millangkhorasan", count: 9, link: "https://millangkhorasan.github.io" },
-  { name: "objectscope", folder: "objectscope", count: 6, link: "https://objectscope-research.web.app/" },
-  { name: "iprangecalculator", folder: "iprangecalculator", count: 5, link: "https://iprangecalculator.web.app/" }
+  { name: "Kabab Mehrdad", folder: "kababmehrdad", count: 4, link: "https://kababmehrdad.shop" },
+  { name: "Space 7", folder: "space7", count: 5, link: "https://space.sadjad.ac.ir" },
+  { name: "Line Coffee Shop", folder: "linecoffeeshop", count: 5, link: "https://linecoffeeshop.ir" },
+  { name: "Millang Khorasan", folder: "millangkhorasan", count: 9, link: "https://millangkhorasan.github.io" },
+  { name: "Object Scope", folder: "objectscope", count: 6, link: "https://objectscope-research.web.app/" },
+  { name: "Ip Range Calculator", folder: "iprangecalculator", count: 5, link: "https://iprangecalculator.web.app/" }
 ];
 
 const members = [
