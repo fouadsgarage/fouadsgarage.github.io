@@ -468,6 +468,7 @@ function initHeroTrail() {
   const STEP_INTERVAL = 70;
   const SQUARE_LIFETIME = 1300;
   const FADE_DURATION = 380;
+  const TRAIL_OPACITY = 0.65;
 
   const occupied = new Map();
   let activeCount = 0;
@@ -518,7 +519,7 @@ function initHeroTrail() {
     sq.style.backgroundColor = `${color}18`;
     sq.style.border = `1px solid ${color}70`;
     sq.style.borderRadius = "3px";
-    sq.style.opacity = "1";
+    sq.style.opacity = TRAIL_OPACITY;
     sq.style.transform = "scale(1)";
     sq.style.transition = "opacity 0.2s ease, transform 0.2s ease";
 
