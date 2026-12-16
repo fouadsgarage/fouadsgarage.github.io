@@ -1005,6 +1005,132 @@ html[dir="rtl"] .repo-card:hover {
   right: 20px;
 }
 
+.lang-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease);
+}
+
+.lang-modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lang-modal {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 48px 40px 40px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 24px 64px -16px color-mix(in srgb, var(--fg) 25%, transparent);
+  transform: translateY(24px) scale(0.96);
+  transition: transform 0.5s var(--ease);
+}
+
+.lang-modal-overlay.open .lang-modal {
+  transform: translateY(0) scale(1);
+}
+
+.lang-modal-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: var(--muted);
+  animation: modalFloat 4s ease-in-out infinite;
+}
+
+@keyframes modalFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.lang-modal-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+  color: var(--fg);
+  direction: ltr;
+}
+
+.lang-modal-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 32px;
+  direction: ltr;
+}
+
+.lang-modal-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  direction: ltr;
+}
+
+.lang-modal-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 20px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease),
+              transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.lang-modal-btn:hover {
+  background: color-mix(in srgb, var(--fg) 5%, transparent);
+  border-color: color-mix(in srgb, var(--fg) 30%, var(--border));
+  transform: translateX(4px);
+}
+
+.lang-modal-btn:active {
+  transform: translateX(4px) scale(0.98);
+}
+
+.lang-modal-btn-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.lang-modal-btn:hover .lang-modal-btn-code {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.lang-modal-btn-name {
+  font-weight: 500;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1117,6 +1243,14 @@ html[dir="rtl"] .repo-card:hover {
   .lb-next {
     right: 8px;
   }
+
+  .lang-modal {
+    padding: 36px 24px 28px;
+  }
+
+  .lang-modal-title {
+    font-size: 19px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -1156,6 +1290,21 @@ html[dir="rtl"] .repo-card:hover {
 
   .lang-switch button {
     padding: 6px 6px;
+    font-size: 11px;
+  }
+
+  .lang-modal {
+    padding: 32px 20px 24px;
+  }
+
+  .lang-modal-btn {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+
+  .lang-modal-btn-code {
+    width: 34px;
+    height: 34px;
     font-size: 11px;
   }
 }

@@ -391,6 +391,18 @@ async function renderMembers() {
   }
 }
 
+function showLangWelcomeModal() {
+  const modal = document.getElementById("langWelcomeModal");
+  if (!modal) return;
+  modal.classList.add("open");
+}
+
+function hideLangWelcomeModal() {
+  const modal = document.getElementById("langWelcomeModal");
+  if (!modal) return;
+  modal.classList.remove("open");
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const savedTheme = localStorage.getItem("theme") || "light";
   applyTheme(savedTheme);
@@ -426,6 +438,23 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "ArrowLeft") showImage(currentIndex - 1);
     if (e.key === "ArrowRight") showImage(currentIndex + 1);
   });
+
+  const langModal = document.getElementById("langWelcomeModal");
+  if (langModal) {
+    document.querySelectorAll(".lang-modal-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        applyLanguage(btn.dataset.lang);
+        hideLangWelcomeModal();
+      });
+    });
+    langModal.addEventListener("click", e => {
+      if (e.target === langModal) hideLangWelcomeModal();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") hideLangWelcomeModal();
+    });
+    setTimeout(showLangWelcomeModal, 300);
+  }
 });
 
 const revealObserver = new IntersectionObserver((entries) => {
