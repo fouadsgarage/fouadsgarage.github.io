@@ -75,6 +75,52 @@ const translations = {
     footer_text: "تمامی حقوق محفوظ است",
     images_label: "تصویر"
   },
+  ar: {
+    nav_work: "عملاؤنا",
+    nav_services: "الخدمات",
+    nav_garage: "منصة Garage",
+    nav_members: "الأعضاء",
+    nav_contact: "اتصل بنا",
+    hero_title: "Fouad's Garage",
+    hero_sub: "أدوات صغيرة وسريعة وبدون إطار عمل تعمل بالكامل في متصفحك.",
+    hero_cta: "عرض الخدمات",
+    work_title: "عملاؤنا",
+    services_title: "الخدمات",
+    members_title: "الأعضاء",
+    srv1_t: "الدعم بعد التصميم",
+    srv1_d: "دعم كامل وإصلاح الأخطاء والتحديثات بعد تسليم المشروع.",
+    srv2_t: "الاستضافة والنطاق",
+    srv2_d: "إعداد احترافي للاستضافة والنطاق وSSL ونشر المشروع على الخادم.",
+    srv3_t: "تقنيات متنوعة",
+    srv3_d: "الطيف الكامل للتقنيات؛ من النواة إلى السحابة، كل شيء تحت سقف واحد.",
+    srv4_t: "تطبيقات أندرويد",
+    srv4_d: "تطوير تطبيقات أندرويد أصلية ومتعددة المنصات.",
+    srv5_t: "تطبيقات ويندوز",
+    srv5_d: "برامج سطح مكتب خفيفة وسريعة لنظام ويندوز.",
+    srv6_t: "جميع مستويات البرمجة",
+    srv6_d: "من أدنى مستوى إلى أعلى مستوى في لغات البرمجة.",
+    garage_badge: "منصة خاصة",
+    garage_title: "Garage",
+    garage_lead: "مجموعة من الأدوات الصغيرة والسريعة التي تعمل بالكامل في متصفحك؛ بدون خادم خلفي، بدون حساب، البيانات في JSON بسيط.",
+    garage_flow_desc: "لوحة مهام موزونة مع طرفية مدمجة وتقارير ونسخ احتياطي وتصدير JSON.",
+    garage_flow_f1: "مهام موزونة مع تقدم تلقائي",
+    garage_flow_f2: "طرفية مدمجة ومخطط burndown",
+    garage_flow_f3: "تصدير/استيراد JSON ونسخ احتياطي محلي",
+    garage_gym_desc: "سجل تمارين منزلية مع عرض يومي ومجموعات وملخص يومي.",
+    garage_gym_f1: "تسجيل التمارين مع اليوم والتكرار وثلاث مجموعات",
+    garage_gym_f2: "اختيار سريع لليوم وملخص يومي",
+    garage_gym_f3: "تصدير/استيراد JSON للحفاظ على السجل",
+    garage_pill1: "Local-first",
+    garage_pill2: "بدون حساب",
+    garage_pill3: "JSON بسيط",
+    garage_pill4: "بدون بناء",
+    garage_demo: "عرض حي",
+    garage_github: "عرض على GitHub",
+    contact_title: "اتصل بنا",
+    contact_text: "تواصل معنا للتعاون وطلب المشاريع.",
+    footer_text: "جميع الحقوق محفوظة",
+    images_label: "صورة"
+  },
   de: {
     nav_work: "Unsere Kunden",
     nav_services: "Leistungen",
@@ -248,7 +294,7 @@ function applyLanguage(lang) {
     b.classList.toggle("active", b.dataset.lang === lang);
   });
   document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+  document.documentElement.dir = (lang === "fa" || lang === "ar") ? "rtl" : "ltr";
   renderProjects();
   renderFooter();
 }
