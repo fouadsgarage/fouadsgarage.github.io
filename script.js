@@ -427,3 +427,17 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "ArrowRight") showImage(currentIndex + 1);
   });
 });
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add("in");
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".service-card, .project-card, .garage-app, .member-card").forEach(el => {
+  el.classList.add("reveal");
+  revealObserver.observe(el);
+});
