@@ -19,19 +19,19 @@
 }
 
 body.garage-lock {
-  --bg: #f5efe0;
-  --fg: #2a2118;
-  --muted: #76684f;
-  --border: #e0d5c0;
-  --card: #f5efe0;
+  --bg: #eef2f6;
+  --fg: #1a2332;
+  --muted: #5a6b80;
+  --border: #d4dde8;
+  --card: #eef2f6;
 }
 
 [data-theme="dark"] body.garage-lock {
-  --bg: #1a1610;
-  --fg: #f5efe0;
-  --muted: #b8a98e;
-  --border: #3a3226;
-  --card: #1a1610;
+  --bg: #0f1620;
+  --fg: #e8eef5;
+  --muted: #8a9bb0;
+  --border: #243040;
+  --card: #0f1620;
 }
 
 * {
@@ -318,6 +318,33 @@ html[dir="rtl"] .nav a:hover::after {
   padding: 140px 0 120px;
   text-align: center;
   position: relative;
+  overflow: hidden;
+}
+
+.hero > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-trail {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-trail-square {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  will-change: opacity, transform;
 }
 
 .hero-brand {
@@ -1139,6 +1166,10 @@ html[dir="rtl"] .repo-card:hover {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .hero-trail {
+    display: none;
   }
 }
 

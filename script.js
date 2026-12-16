@@ -403,12 +403,221 @@ function hideLangWelcomeModal() {
   modal.classList.remove("open");
 }
 
+function initHeroTrail() {
+  const hero = document.querySelector(".hero");
+  if (!hero) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const container = document.createElement("div");
+  container.className = "hero-trail";
+  container.setAttribute("aria-hidden", "true");
+  hero.prepend(container);
+
+  const SYMBOLS = ["<", ">", "{", "}", "/", ";", "!", "=", "(", ")", "∑", "∫", "π", "∞", "√", "Δ", "0", "1"];
+  const LIGHT_COLORS = ["#0969da", "#8250df", "#1a7f37", "#bf3989", "#bc4c00", "#0550ae"];
+  const DARK_COLORS = ["#58a6ff", "#bc8cff", "#3fb950", "#f778ba", "#ffa657", "#79c0ff"];
+
+  const SIZE = 26;
+  const MAX_SQUARES = 90;
+  const STEP_INTERVAL = 70;
+  const SQUARE_LIFETIME = 1300;
+  const FADE_DURATION = 380;
+
+  const occupied = new Map();
+  let activeCount = 0;
+  let timerId = null;
+
+  let cellX = 0;
+  let cellY = 0;
+  let targetCellX = 0;
+  let targetCellY = 0;
+  let lastCell = null;
+
+  function getColors() {
+    return document.documentElement.getAttribute("data-theme") === "dark"
+      ? DARK_COLORS
+      : LIGHT_COLORS;
+  }
+
+  function getCols() {
+    return Math.max(1, Math.floor(hero.clientWidth / SIZE));
+  }
+
+  function getRows() {
+    return Math.max(1, Math.floor(hero.clientHeight / SIZE));
+  }
+
+  function cellKey(cx, cy) {
+    return `${cx},${cy}`;
+  }
+
+  function createSquare(cx, cy) {
+    const key = cellKey(cx, cy);
+    if (occupied.has(key)) return;
+    if (activeCount >= MAX_SQUARES) return;
+
+    const colors = getColors();
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const symbol = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
+
+    const sq = document.createElement("div");
+    sq.className = "hero-trail-square";
+    sq.textContent = symbol;
+    sq.style.left = `${cx * SIZE}px`;
+    sq.style.top = `${cy * SIZE}px`;
+    sq.style.width = `${SIZE}px`;
+    sq.style.height = `${SIZE}px`;
+    sq.style.fontSize = `${SIZE * 0.6}px`;
+    sq.style.color = color;
+    sq.style.backgroundColor = `${color}18`;
+    sq.style.border = `1px solid ${color}70`;
+    sq.style.borderRadius = "3px";
+    sq.style.opacity = "1";
+    sq.style.transform = "scale(1)";
+    sq.style.transition = "opacity 0.2s ease, transform 0.2s ease";
+
+    container.appendChild(sq);
+    occupied.set(key, sq);
+    activeCount++;
+
+    setTimeout(() => {
+      sq.style.transition = `opacity ${FADE_DURATION}ms ease, transform ${FADE_DURATION}ms ease`;
+      sq.style.opacity = "0";
+      sq.style.transform = "scale(0.3)";
+      setTimeout(() => {
+        sq.remove();
+        activeCount--;
+        if (occupied.get(key) === sq) occupied.delete(key);
+      }, FADE_DURATION);
+    }, SQUARE_LIFETIME);
+  }
+
+  function drawGridLine(x0, y0, x1, y1) {
+    let dx = Math.abs(x1 - x0);
+    let dy = Math.abs(y1 - y0);
+    let sx = x0 < x1 ? 1 : -1;
+    let sy = y0 < y1 ? 1 : -1;
+    let error = dx - dy;
+
+    while (true) {
+      createSquare(x0, y0);
+      if (x0 === x1 && y0 === y1) break;
+      const doubled = 2 * error;
+      if (doubled > -dy) {
+        error -= dy;
+        x0 += sx;
+      }
+      if (doubled < dx) {
+        error += dx;
+        y0 += sy;
+      }
+    }
+  }
+
+  function pickNewTarget() {
+    const cols = getCols();
+    const rows = getRows();
+    targetCellX = Math.floor(Math.random() * cols);
+    targetCellY = Math.floor(Math.random() * rows);
+  }
+
+  function step() {
+    const cols = getCols();
+    const rows = getRows();
+
+    if (cols < 2 || rows < 2) return;
+
+    if (cellX === targetCellX && cellY === targetCellY) {
+      pickNewTarget();
+    }
+
+    const dx = targetCellX - cellX;
+    const dy = targetCellY - cellY;
+
+    let nextX = cellX;
+    let nextY = cellY;
+
+    if (Math.abs(dx) >= Math.abs(dy)) {
+      nextX += Math.sign(dx);
+      if (Math.random() < 0.35 && dy !== 0) nextY += Math.sign(dy);
+    } else {
+      nextY += Math.sign(dy);
+      if (Math.random() < 0.35 && dx !== 0) nextX += Math.sign(dx);
+    }
+
+    nextX = Math.max(0, Math.min(cols - 1, nextX));
+    nextY = Math.max(0, Math.min(rows - 1, nextY));
+
+    if (!lastCell) {
+      createSquare(nextX, nextY);
+    } else if (nextX !== lastCell.x || nextY !== lastCell.y) {
+      drawGridLine(lastCell.x, lastCell.y, nextX, nextY);
+    }
+
+    lastCell = { x: nextX, y: nextY };
+    cellX = nextX;
+    cellY = nextY;
+  }
+
+  function start() {
+    if (timerId !== null) return;
+    timerId = window.setInterval(step, STEP_INTERVAL);
+  }
+
+  function stop() {
+    if (timerId === null) return;
+    window.clearInterval(timerId);
+    timerId = null;
+  }
+
+  function seed() {
+    const cols = getCols();
+    const rows = getRows();
+    cellX = Math.floor(Math.random() * cols);
+    cellY = Math.floor(Math.random() * rows);
+    lastCell = null;
+    pickNewTarget();
+  }
+
+  seed();
+
+  const visibilityObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) start();
+      else stop();
+    });
+  }, { threshold: 0 });
+
+  visibilityObserver.observe(hero);
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stop();
+    } else {
+      const r = hero.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight) start();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    const cols = getCols();
+    const rows = getRows();
+    cellX = Math.min(cellX, cols - 1);
+    cellY = Math.min(cellY, rows - 1);
+    targetCellX = Math.min(targetCellX, cols - 1);
+    targetCellY = Math.min(targetCellY, rows - 1);
+  });
+
+  start();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const savedTheme = localStorage.getItem("theme") || "light";
   applyTheme(savedTheme);
   applyLanguage("en");
   initGarageObserver();
   initBackToTop();
+  initHeroTrail();
   renderMembers();
 
   document.getElementById("themeToggle").addEventListener("click", () => {
