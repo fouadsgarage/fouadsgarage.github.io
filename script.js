@@ -219,6 +219,10 @@ let currentLang = "en";
 let currentImages = [];
 let currentIndex = 0;
 
+function isMobile() {
+  return window.innerWidth <= 768;
+}
+
 function renderProjects() {
   const container = document.getElementById("projects");
   container.innerHTML = "";
@@ -229,6 +233,7 @@ function renderProjects() {
     cover.className = "project-cover";
     cover.src = `images/${p.folder}/2.png`;
     cover.alt = p.name;
+    cover.loading = "lazy";
     cover.onerror = () => { cover.style.display = "none"; };
     cover.addEventListener("click", () => openLightbox(p));
     const body = document.createElement("div");
@@ -270,10 +275,12 @@ function openLightbox(project) {
   lb.dir = "ltr";
   document.getElementById("lbImg").src = currentImages[0];
   lb.classList.add("open");
+  document.body.style.overflow = "hidden";
 }
 
 function closeLightbox() {
   document.getElementById("lightbox").classList.remove("open");
+  document.body.style.overflow = "";
 }
 
 function showImage(index) {
@@ -308,10 +315,12 @@ function applyTheme(theme) {
 
 function openMenu() {
   document.getElementById("mobileMenu").classList.add("open");
+  document.body.style.overflow = "hidden";
 }
 
 function closeMenu() {
   document.getElementById("mobileMenu").classList.remove("open");
+  document.body.style.overflow = "";
 }
 
 function initGarageObserver() {
@@ -338,7 +347,7 @@ function initBackToTop() {
     } else {
       btn.classList.remove("show");
     }
-  });
+  }, { passive: true });
   btn.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
@@ -366,6 +375,7 @@ async function renderMembers() {
       avatar.className = "member-avatar";
       avatar.src = user.avatar_url;
       avatar.alt = user.name || username;
+      avatar.loading = "lazy";
       const info = document.createElement("div");
       info.className = "member-info";
       const name = document.createElement("h3");
@@ -441,18 +451,21 @@ function showLangWelcomeModal() {
   const modal = document.getElementById("langWelcomeModal");
   if (!modal) return;
   modal.classList.add("open");
+  document.body.style.overflow = "hidden";
 }
 
 function hideLangWelcomeModal() {
   const modal = document.getElementById("langWelcomeModal");
   if (!modal) return;
   modal.classList.remove("open");
+  document.body.style.overflow = "";
 }
 
 function initHeroTrail() {
   const hero = document.querySelector(".hero");
   if (!hero) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (isMobile()) return;
 
   const container = document.createElement("div");
   container.className = "hero-trail";
@@ -647,6 +660,13 @@ function initHeroTrail() {
   });
 
   window.addEventListener("resize", () => {
+    if (isMobile()) {
+      stop();
+      container.innerHTML = "";
+      occupied.clear();
+      activeCount = 0;
+      return;
+    }
     const cols = getCols();
     const rows = getRows();
     cellX = Math.min(cellX, cols - 1);
@@ -688,12 +708,32 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("lightbox").addEventListener("click", e => {
     if (e.target.id === "lightbox") closeLightbox();
   });
+
   document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      closeLightbox();
+      closeMenu();
+      hideLangWelcomeModal();
+    }
     if (!document.getElementById("lightbox").classList.contains("open")) return;
-    if (e.key === "Escape") closeLightbox();
     if (e.key === "ArrowLeft") showImage(currentIndex - 1);
     if (e.key === "ArrowRight") showImage(currentIndex + 1);
   });
+
+  let touchStartX = null;
+  const lb = document.getElementById("lightbox");
+  lb.addEventListener("touchstart", e => {
+    touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+  lb.addEventListener("touchend", e => {
+    if (touchStartX === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) {
+      if (dx < 0) showImage(currentIndex + 1);
+      else showImage(currentIndex - 1);
+    }
+    touchStartX = null;
+  }, { passive: true });
 
   const langModal = document.getElementById("langWelcomeModal");
   if (langModal) {
@@ -706,11 +746,17 @@ document.addEventListener("DOMContentLoaded", () => {
     langModal.addEventListener("click", e => {
       if (e.target === langModal) hideLangWelcomeModal();
     });
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") hideLangWelcomeModal();
-    });
-    setTimeout(showLangWelcomeModal, 300);
+    if (!isMobile()) {
+      setTimeout(showLangWelcomeModal, 300);
+    }
   }
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 768) {
+      document.body.style.overflow = "";
+      document.getElementById("mobileMenu").classList.remove("open");
+    }
+  }, { passive: true });
 });
 
 const revealObserver = new IntersectionObserver((entries) => {
