@@ -1,5 +1,4 @@
 # Fouad's Garage
 
-Personal portfolio and tools platform.
-
-🔗 [fouadsgarage.github.io](https://fouadsgarage.github.io)
+> [!TIP]
+> **[Click here to visit the live site](https://fouadsgarage.github.io)**
